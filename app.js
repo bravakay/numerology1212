@@ -240,7 +240,7 @@ function renderResults(birthDate) {
   }
   document.querySelector("#target-year").textContent = targetYear;
   document.querySelector("#personal-year-intro").textContent =
-    `${targetYear}년은 개인 연도수로 ${personalYear}년입니다.`;
+    `귀하의 ${targetYear}년 개인 연도수는 ${personalYear}년입니다.`;
   document.querySelector("#personal-year-number").textContent = personalYear;
   document.querySelector("#personal-year-number").setAttribute(
     "aria-label",

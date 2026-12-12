@@ -347,18 +347,30 @@ a:focus-visible {
 }
 
 .personal-year-overview {
-  padding: 20px 27px 0;
+  padding: 22px 27px 23px;
 }
 
 .personal-year-intro {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: #f1e4c4;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.8;
 }
 
-.personal-year-overview .personal-year-note {
+.personal-year-definition {
+  margin: 0;
+  color: #b7b3c0;
+  font-size: 13px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.personal-year-description {
+  border-top: 1px solid var(--line);
+}
+
+.personal-year-overview .personal-year-definition {
   max-width: none;
 }
 
@@ -512,6 +524,8 @@ a:focus-visible {
   }
 
   .personal-year-overview {
+    padding-top: 19px;
+    padding-bottom: 20px;
     padding-right: 20px;
     padding-left: 20px;
   }
