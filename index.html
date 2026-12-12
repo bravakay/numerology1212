@@ -43,16 +43,28 @@
         <h2 id="birthdate-heading">생년월일을 입력해 주세요</h2>
         <form id="birthdate-form" novalidate>
           <label class="sr-only" for="birthdate">생년월일</label>
+          <p id="birthdate-format-help" class="date-format-help">
+            출생연도는 네 자리로 입력해 주세요. (예: 1977)
+          </p>
           <div class="form-row">
-            <input id="birthdate" name="birthdate" type="date" required />
+            <input
+              id="birthdate"
+              name="birthdate"
+              type="date"
+              aria-describedby="birthdate-format-help birthdate-example"
+              required
+            />
             <button type="submit">
               <span>내 숫자 알아보기</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
           <p id="form-error" class="form-error" role="alert" hidden></p>
+          <p id="birthdate-example" class="date-example-note">
+            입력 예시: 2027-12-12
+          </p>
           <p class="privacy-note">
-            <span aria-hidden="true">✦</span> 입력한 생년월일은 이 기기에서만
+            <span aria-hidden="true">✦</span> 입력한 생일은 이 기기에서만
             계산되며 저장되거나 전송되지 않습니다.
           </p>
         </form>

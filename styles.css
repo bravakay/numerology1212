@@ -155,6 +155,13 @@ h1 em,
   letter-spacing: -0.04em;
 }
 
+.date-format-help {
+  margin: -10px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 .form-row {
   display: flex;
   gap: 10px;
@@ -202,8 +209,15 @@ a:focus-visible {
 }
 
 .privacy-note {
-  margin: 15px 0 0;
+  margin: 5px 0 0;
   color: #92909e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.date-example-note {
+  margin: 13px 0 0;
+  color: var(--lavender);
   font-size: 11px;
   line-height: 1.7;
 }
