@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="생년월일로 알아보는 Life Path Number와 내년 개인연도수"
+    />
+    <meta name="theme-color" content="#11111b" />
+    <title>Life Path — 숫자로 읽는 나의 여정</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./" aria-label="Life Path 홈">
+          <span class="wordmark-icon" aria-hidden="true">✳</span>
+          <span>LIFE PATH</span>
+        </a>
+        <span class="header-note">A LITTLE GUIDE TO YOU</span>
+      </header>
+
+      <section class="intro-section" aria-labelledby="page-title">
+        <div class="eyebrow"><span></span> YOUR NUMEROLOGY GUIDE</div>
+        <h1 id="page-title">숫자로 읽는<br /><em>나의 여정</em></h1>
+        <p class="intro-copy">
+          Life Path Number(생명수)는 인생이라는 여행의 지도이자 타고난 기질의
+          설계도로 생애 전반에 걸쳐 변하지 않고 흐르는 가장 근원적인 성향을
+          뜻합니다. 내가 어떤 사람인지뿐만 아니라, 살면서 주로 마주하게 되는
+          사건의 유형, 기회, 그리고 반복적으로 부딪히는 시련의 패턴을 상징적으로
+          알려줍니다
+        </p>
+      </section>
+
+      <section class="calculator-card" aria-labelledby="birthdate-heading">
+        <div class="card-topline">
+          <span class="step-number">01</span>
+          <span class="card-label">YOUR BIRTHDAY</span>
+        </div>
+        <h2 id="birthdate-heading">생년월일을 입력해 주세요</h2>
+        <form id="birthdate-form" novalidate>
+          <label class="sr-only" for="birthdate">생년월일</label>
+          <div class="form-row">
+            <input id="birthdate" name="birthdate" type="date" required />
+            <button type="submit">
+              <span>내 숫자 알아보기</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <p class="privacy-note">
+            <span aria-hidden="true">✦</span> 입력한 생년월일은 이 기기에서만
+            계산되며 저장되거나 전송되지 않습니다.
+          </p>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div class="result-heading">
+          <span class="eyebrow"><span></span> YOUR NUMBERS</span>
+          <h2>당신의 숫자가<br /><em>말해주는 이야기</em></h2>
+        </div>
+
+        <article class="number-card life-path-card">
+          <div class="number-card-heading">
+            <div>
+              <span class="card-label">LIFE PATH NUMBER</span>
+              <p class="number-subtitle">타고난 기질과 삶의 큰 흐름</p>
+            </div>
+            <span id="life-path-number" class="number-badge" aria-label="Life Path Number"></span>
+          </div>
+          <div class="number-details">
+            <p id="life-path-keywords" class="keywords"></p>
+            <div class="interpretation-grid">
+              <section>
+                <h3><span class="detail-dot strength-dot"></span>주요 성향 및 강점</h3>
+                <p id="life-path-strength"></p>
+              </section>
+              <section>
+                <h3><span class="detail-dot caution-dot"></span>주의할 점 (그림자 측면)</h3>
+                <p id="life-path-caution"></p>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <article class="number-card personal-year-card">
+          <div class="number-card-heading">
+            <div>
+              <span class="card-label">PERSONAL YEAR · <span id="target-year"></span></span>
+              <p class="number-subtitle">내년, 당신이 지나갈 9년 주기의 흐름</p>
+            </div>
+            <span id="personal-year-number" class="number-badge" aria-label="개인연도수"></span>
+          </div>
+          <div class="personal-year-description">
+            <p class="cycle-count">
+              <span id="cycle-year"></span><span class="cycle-divider">/</span>9
+              <span class="cycle-caption">년 주기 중</span>
+              <strong><span id="cycle-ordinal"></span>년 차</strong>
+            </p>
+            <p class="personal-year-note">
+              생일의 월·일과 대상 연도를 더해 계산한 개인연도수입니다.
+              개인연도수는 1부터 9까지의 주기로 표시합니다.
+            </p>
+          </div>
+        </article>
+        <p class="disclaimer">
+          수비학 해석은 자기 성찰과 재미를 위한 참고 정보이며, 과학적 진단이나
+          미래 예측을 대신하지 않습니다.
+        </p>
+      </section>
+
+      <footer class="site-footer">
+        <span>MADE FOR A MOMENT OF SELF-REFLECTION</span>
+        <span>✳</span>
+      </footer>
+    </main>
+  </body>
+</html>
