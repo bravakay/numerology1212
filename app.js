@@ -63,28 +63,76 @@ const lifePathInterpretations = {
       "현실 감각이 떨어지거나 과거에 집착할 수 있으며, 감정 소모가 크고 희생자 의식에 빠지기 쉽습니다.",
   },
   11: {
+    baseNumber: 2,
     keywords: "영적 메신저 · 직관의 마스터",
     strength:
       "매우 예민한 직관력과 영감, 카리스마를 지녔습니다. 타인에게 영감을 주고 정신적·예술적 영역에서 비전을 제시하는 역할을 합니다.",
     caution:
       "높은 감수성으로 인해 신경이 예민해지거나 불안감을 느끼기 쉬우며, 이상과 현실의 괴리를 조율하는 법을 배워야 합니다.",
-    note: "기본 숫자 2의 확장",
   },
   22: {
+    baseNumber: 4,
     keywords: "마스터 빌더 · 실현의 마스터",
     strength:
       "가장 강력한 현실화 에너지를 지닌 숫자입니다. 11번의 거대한 비전을 4번의 체계적이고 실용적인 실행력으로 결합해 큰 시스템이나 결과물을 만들어냅니다.",
     caution:
       "스스로에게 거는 기대치가 너무 높아 극심한 스트레스를 받거나, 실패에 대한 두려움으로 에너지를 억누를 수 있습니다.",
-    note: "기본 숫자 4의 확장",
   },
   33: {
+    baseNumber: 6,
     keywords: "마스터 티처 · 헌신의 마스터",
     strength:
       "조건 없는 사랑과 치유, 이타적 봉사를 상징합니다. 11번의 직관과 22번의 실행력을 바탕으로 공동체를 치유하고 이끄는 스승의 자질을 지녔습니다.",
     caution:
       "세상의 고통을 모두 짊어지려는 과도한 책임감에 지칠 수 있으므로, 건강한 경계선을 설정하는 것이 중요합니다.",
-    note: "기본 숫자 6의 확장",
+  },
+};
+
+const personalYearInterpretations = {
+  1: {
+    keywords: "새로운 시작 · 독립 · 씨앗 뿌리기",
+    guidance:
+      "9년 주기의 첫해입니다. 새로운 목표를 세우고 도전하며 주도적으로 움직여야 합니다.",
+  },
+  2: {
+    keywords: "협력 · 인내 · 관계와 조화",
+    guidance:
+      "1번 해에 뿌린 씨앗이 자라기를 기다리는 시기입니다. 서두르지 말고 타인과 협력하며 내실을 다지세요.",
+  },
+  3: {
+    keywords: "창의성 · 소통 · 확장과 즐거움",
+    guidance:
+      "에너지가 외부로 발산되는 해입니다. 자기표현, 취미, 사교 활동을 즐기며 아이디어를 넓히기 좋습니다.",
+  },
+  4: {
+    keywords: "안정 · 노력 · 기반 다지기",
+    guidance:
+      "성실함과 인내가 요구되는 시기입니다. 당장의 성과보다 일상을 체계화하고 튼튼한 토대를 구축하세요.",
+  },
+  5: {
+    keywords: "변화 · 자유 · 모험과 전환점",
+    guidance:
+      "역동적인 변화가 찾아옵니다. 여행, 이직, 새로운 환경 등 변화를 유연하게 받아들이고 경험의 폭을 넓히세요.",
+  },
+  6: {
+    keywords: "책임 · 가정 · 사랑과 봉사",
+    guidance:
+      "가족, 연인, 공동체에 대한 책임감이 커집니다. 주변 사람들을 돌보고 관계를 치유하며 안정을 찾는 해입니다.",
+  },
+  7: {
+    keywords: "내면 성찰 · 휴식 · 탐구와 지혜",
+    guidance:
+      "잠시 멈춰 서서 자신을 돌아보는 시기입니다. 외부 활동보다는 공부, 명상, 재충전에 집중하는 것이 좋습니다.",
+  },
+  8: {
+    keywords: "성취 · 권위 · 물질적 보상",
+    guidance:
+      "그동안 노력한 결실을 거두는 해입니다. 커리어, 재정, 사회적 지위 등에서 실질적인 성과를 내기 유리합니다.",
+  },
+  9: {
+    keywords: "마무리 · 비움 · 정리와 준비",
+    guidance:
+      "한 주기를 끝맺는 시기입니다. 불필요한 관계나 습관을 정리하고, 다가올 새로운 1번 해를 맞이할 준비를 하세요.",
   },
 };
 
@@ -158,27 +206,41 @@ function setFormError(message) {
 function renderResults(birthDate) {
   const lifePath = calculateLifePath(birthdateInput.value);
   const interpretation = lifePathInterpretations[lifePath];
+  const isMasterNumber = Boolean(interpretation.baseNumber);
   const targetYear = new Date().getFullYear() + 1;
   const personalYear = calculatePersonalYear(
     birthDate.month,
     birthDate.day,
     targetYear,
   );
+  const personalYearInterpretation = personalYearInterpretations[personalYear];
 
   document.querySelector("#life-path-number").textContent = lifePath;
   document.querySelector("#life-path-number").setAttribute(
     "aria-label",
     `Life Path Number ${lifePath}`,
   );
-  document.querySelector("#life-path-keywords").textContent =
-    interpretation.note
-      ? `${interpretation.keywords} · ${interpretation.note}`
-      : interpretation.keywords;
+  document.querySelector("#life-path-keywords").textContent = interpretation.keywords;
   document.querySelector("#life-path-strength").textContent =
     interpretation.strength;
   document.querySelector("#life-path-caution").textContent =
     interpretation.caution;
+  const masterBaseDetails = document.querySelector("#master-base-details");
+  masterBaseDetails.hidden = !isMasterNumber;
+  if (isMasterNumber) {
+    const baseInterpretation = lifePathInterpretations[interpretation.baseNumber];
+    document.querySelector("#master-base-number").textContent =
+      interpretation.baseNumber;
+    document.querySelector("#master-base-keywords").textContent =
+      baseInterpretation.keywords;
+    document.querySelector("#master-base-strength").textContent =
+      baseInterpretation.strength;
+    document.querySelector("#master-base-caution").textContent =
+      baseInterpretation.caution;
+  }
   document.querySelector("#target-year").textContent = targetYear;
+  document.querySelector("#personal-year-intro").textContent =
+    `${targetYear}년은 개인 연도수로 ${personalYear}년입니다.`;
   document.querySelector("#personal-year-number").textContent = personalYear;
   document.querySelector("#personal-year-number").setAttribute(
     "aria-label",
@@ -186,6 +248,10 @@ function renderResults(birthDate) {
   );
   document.querySelector("#cycle-year").textContent = personalYear;
   document.querySelector("#cycle-ordinal").textContent = personalYear;
+  document.querySelector("#personal-year-keywords").textContent =
+    personalYearInterpretation.keywords;
+  document.querySelector("#personal-year-guidance").textContent =
+    personalYearInterpretation.guidance;
 
   results.hidden = false;
   results.scrollIntoView({ behavior: "smooth", block: "start" });
